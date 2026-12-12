@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Astra Voice</title>
+<style>
+body{max-width:900px;margin:8vh auto;padding:0 6vw 4em;color:#152633;background:#f7f9f8;font:17px/1.55 system-ui}
+h1{font:normal clamp(38px,6vw,68px)/1.06 Georgia;letter-spacing:-.04em;margin:.55em 0}
+a,small{color:#136054}section{display:flex;gap:12px;margin:36px 0;align-items:center}
+article{padding:22px;border:1px solid #cdded9;border-radius:18px;flex:1;background:white;align-self:stretch}
+article:nth-of-type(2){background:#143e39;color:white}p{max-width:710px}
+b{display:block;margin-bottom:8px}summary{font-weight:600;cursor:pointer;padding:16px 0}details{border-top:1px solid #cedbd6}
+@media(max-width:700px){section{flex-direction:column}span{transform:rotate(90deg)}}
+</style>
+<a href="/">← Astra Voice</a>
+<h1>What Astra hears</h1>
+<p>The model hears each utterance, including pauses, pitch changes and nearby sounds. It can misread these cues. Speech detection decides when to send audio, without transcribing it.</p>
+<section>
+<article><b>01 · On this Mac</b>Silero detects speech locally. The browser keeps a little audio before and after it.</article><span>→</span>
+<article><b>02 · OpenAI</b>Codex sends each WAV to GPT‑6.3 Astra in one conversation. Astra streams back words.</article><span>→</span>
+<article><b>03 · ElevenLabs</b>ElevenLabs speaks Astra’s reply in Jessica’s voice. You can interrupt while it plays.</article>
+</section>
+<details open><summary>What happens if I interrupt?</summary><p>Speaking again stops playback locally and requests cancellation of any unfinished answer. An answer can finish generating before you hear it. The next turn tells Astra about interrupted playback. A long hesitation can split a thought into two turns.</p></details>
+<details><summary>Which sounds get through?</summary><p>Audio is mono 16 kHz PCM with echo cancellation requested. The browser requests no automatic gain or noise suppression. Background sound during a turn travels with your voice. Standalone sounds might never trigger detection. For long pauses or a sound by itself, hold the recording button before you start and release to send. Use headphones to reduce leakage.</p></details>
+<details><summary>Where does the conversation go?</summary><p>This local app uses your ChatGPT sign-in through Codex. Audio goes to OpenAI and counts toward subscription usage. The app keeps no recording library. The call uses an ephemeral thread. Only Astra’s reply text goes to ElevenLabs for speech synthesis. Ending closes the thread and clears the screen. Provider and Codex data policies still apply.</p></details>
+<details><summary>How is delay measured?</summary><p>Each timing starts at the last frame detected as speech or the moment you release a manual recording. It includes the pause before sending, model time and speech synthesis up to the first scheduled playback. It excludes the physical speaker delay. <a href="https://developers.openai.com/api/docs/guides/live">GPT-Live</a> listens and speaks concurrently. <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Astra</a> takes a recording and returns text.</p></details>
+</html>

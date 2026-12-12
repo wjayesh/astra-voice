@@ -1,0 +1,23 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+
+# Local capture tools, recordings and packaged applications stay on the Mac.
+/desktop/studio/
+*.app/
+*.asar
+*.dmg
+*.zip
+*.wav
+*.pcm
+*.s16
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.webm
+*.jsonl

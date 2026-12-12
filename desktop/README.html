@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Astra on your Mac</title>
+<style>
+body{font:17px/1.48 system-ui;background:#faf9f5;color:#282622;max-width:920px;margin:auto;padding:8vh 6vw}
+h1{font:normal clamp(37px,5vw,67px)/1.1 Georgia;letter-spacing:-.045em}small{color:#af3a24;letter-spacing:.1em}
+nav{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));margin:35px 0}
+article{padding:24px;background:white;border-radius:19px;border:1px solid #DFDAD0}
+article:first-child{background:#282622;color:white}b{display:block;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details{border-top:1px solid #dedacf;padding:18px 0}code{font-size:.92em}
+</style>
+<small>CODEX ASTRA &nbsp; / &nbsp; LOCAL MAC BUILD</small>
+<h1>Talk to Astra in Codex</h1>
+<p>Open <strong>Codex Astra</strong> in your home Applications folder. The other app, ChatGPT in the system Applications folder, keeps its original Voice experience. Both use the same icon.</p>
+<figure style="margin:24px 0"><img src="voice-button.png" alt="GPT-6.3 Astra selected with dictation and the round waveform button to its right" width="414" height="61" style="border-radius:18px;max-width:100%;height:auto"><figcaption style="font-size:15px;margin-top:7px">Use the round waveform at the far right. Its tooltip says <b style="display:inline">Start Astra Voice</b>.</figcaption></figure>
+<p>Select <strong>GPT-6.3 Astra</strong> in an empty composer and click the waveform. Allow microphone access the first time. Press Escape or End call to return. If you denied access, check System Settings → Privacy &amp; Security → Microphone.</p>
+<p>Try saying “I’m talking really fast right now. Am I?” as slowly as you can. Then ask what gave it away. The Activity view shows the reply and how long it took to begin.</p>
+<nav>
+<article><b>Voice with GPT-6.3 Astra</b>Speak naturally. Your pauses send each turn to Astra as a recording. ElevenLabs voices its reply.</article>
+<article><b>Voice with other models</b>The composer runs its usual ChatGPT Voice action. An active voice chat keeps its existing controls.</article>
+<article><b>Dictation</b>The mic button keeps turning speech into editable text on every model.</article>
+</nav>
+<details open><summary>What leaves the Mac?</summary><p>Silero detects speech locally. Codex sends recorded turns to OpenAI under your ChatGPT sign-in, using a separate temporary conversation. ElevenLabs receives Astra’s reply text for speech. This uses ElevenLabs credits. The app stores its key in your login Keychain.</p></details>
+<details><summary>What happens to my conversation?</summary><p>Your typed thread stays in place. The voice conversation remembers turns for the duration of the call. Ending clears the call. Speak to interrupt a reply or use Hold to include long pauses and sounds.</p></details>
+<details><summary>Which app should I open?</summary><p>The personal build lives in ~/Applications. The original vendor-signed app in /Applications remains available. The separate build uses the same Codex account while keeping its own Chromium profile. It is tied to build 38863 and has its own microphone permission. Use the official release for vendor updates, push notifications and integrations requiring OpenAI’s signing identity.</p></details>
+<details><summary>How does it work?</summary><p>The composer chooses the Voice action using its own model identifier. An in-window call view shares the browser version’s voice detection and playback. Voice mode uses low reasoning effort to reduce latency regardless of the typed composer’s effort setting. A dedicated desktop bridge accepts local recordings, interruptions and end-call events. The main process connects to Codex and streams back text and PCM audio. No Accessibility listener is used.</p></details>
+</html>

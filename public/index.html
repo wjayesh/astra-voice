@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Voice</title>
+<link rel="stylesheet" href="style.css">
+<script src="ort.wasm.min.js" defer></script>
+<script src="bundle.min.js" defer></script>
+<script type="module" src="browser.js"></script>
+</head>
+<body>
+<header>
+<button id="back" hidden aria-label="End call and return to Codex"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Codex</button>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2M5.4 26.6 26.6 5.4" stroke-width="4"/></svg>Astra <em>Voice</em></div>
+<nav><button id="history"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6"/></svg>Activity</button>
+<button id="about" hidden aria-label="How it works" title="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+<a href="inside.html" target="_blank" rel="noopener" aria-label="How it works" title="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></a></nav>
+</header>
+<main>
+<div class="field"><canvas width="840" height="840" aria-hidden="true"></canvas></div>
+<section>
+<div id="model">GPT-6.3 ASTRA</div>
+<h1 aria-live="polite">Ready when you are.</h1>
+<p id="hint">Speak naturally. You can interrupt at any time.</p>
+</section>
+<div class="controls">
+<button id="start"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Start conversation</button>
+<button id="mute" hidden>Mute</button>
+<button id="stop" hidden>Interrupt</button>
+<button id="end" hidden>End call</button>
+</div>
+<button id="hold" hidden>Hold to include pauses and sounds</button>
+</main>
+<footer><span id="privacy">Microphone off</span><span>Audio to OpenAI · Reply text to ElevenLabs</span></footer>
+<dialog><div class="top"><h2>Activity</h2><button id="close" aria-label="Close activity">×</button></div>
+<p>Timings start at the last detected speech frame or when you release the button. Only Astra’s words appear here.</p>
+<div id="turns"></div>
+</dialog>
+<dialog id="learn"><div class="top"><h2>Astra Voice</h2><button id="dismiss" aria-label="Close">×</button></div>
+<p>Speak naturally. Your Mac finds each pause and sends your recording to GPT‑6.3 Astra using your Codex sign-in. ElevenLabs receives the words of Astra’s reply to speak them aloud.</p>
+<p>Talk over a reply to interrupt it. Hold the recording button to include long pauses, music or other sounds.</p>
+<p>This call has its own temporary memory. Ending returns you to the typed conversation.</p>
+</dialog>
+</body></html>
